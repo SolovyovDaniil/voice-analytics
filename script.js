@@ -1,14 +1,15 @@
 /**
  * Система анализа разговоров — клиентская логика и единый модуль веб-аналитики
  *
- * Поддерживаемые системы аналитики (подключаются в <head> файла index.html):
- * 1. Яндекс Метрика: window.ym(counterId, 'reachGoal', eventName, params)
- * 2. Google Analytics 4: window.gtag('event', eventName, params)
- * 3. VK Пиксель / VK Реклама: window.VK.Goal(...) и window._tmr.push(...)
+ * Подключённые счётчики (в <head> файла index.html):
+ * 1. Яндекс Метрика (ID: 114833760): ym(114833760, 'reachGoal', eventName, params)
+ * 2. Google Analytics 4 (ID: G-3K3NLF4B9L): gtag('event', eventName, params)
+ * 3. Отладочный лог в консоль браузера (+ опциональная поддержка VK Пикселя)
  */
 
-// При подключении реальных счётчиков можно указать их ID здесь (либо они определятся автоматически)
-window.YM_COUNTER_ID = window.YM_COUNTER_ID || null;
+const YM_COUNTER_ID = 114833760;
+const GA4_MEASUREMENT_ID = 'G-3K3NLF4B9L';
+window.YM_COUNTER_ID = YM_COUNTER_ID;
 window.VK_PIXEL_ID = window.VK_PIXEL_ID || null;
 
 /**
@@ -29,38 +30,27 @@ function trackEvent(eventName, params = {}) {
     vk_pixel: false
   };
 
-  // 1. Яндекс Метрика
+  // 1. Яндекс Метрика (счётчик 114833760)
   try {
-    if (typeof window.ym === 'function') {
-      const detectedCounters =
-        window.Ya &&
-        window.Ya._metrika &&
-        typeof window.Ya._metrika.counters === 'function'
-          ? window.Ya._metrika.counters()
-          : [];
-      const counterId =
-        window.YM_COUNTER_ID ||
-        (detectedCounters[0] && detectedCounters[0].id) ||
-        'YM_COUNTER_ID';
-
-      window.ym(counterId, 'reachGoal', eventName, payload);
+    if (typeof ym === 'function') {
+      ym(114833760, 'reachGoal', eventName, payload);
       deliveryStatus.yandex_metrika = true;
     }
   } catch (err) {
     console.warn('[Analytics] Ошибка отправки в Яндекс Метрику:', err);
   }
 
-  // 2. Google Analytics 4
+  // 2. Google Analytics 4 (G-3K3NLF4B9L)
   try {
-    if (typeof window.gtag === 'function') {
-      window.gtag('event', eventName, payload);
+    if (typeof gtag === 'function') {
+      gtag('event', eventName, payload);
       deliveryStatus.ga4 = true;
     }
   } catch (err) {
     console.warn('[Analytics] Ошибка отправки в Google Analytics 4:', err);
   }
 
-  // 3. VK Пиксель (VK.Goal и Top.Mail.Ru / VK Реклама _tmr)
+  // Опционально: VK Пиксель (если будет подключён позже)
   try {
     if (window.VK && typeof window.VK.Goal === 'function') {
       window.VK.Goal('conversion', { event: eventName, ...payload });
@@ -79,8 +69,10 @@ function trackEvent(eventName, params = {}) {
     console.warn('[Analytics] Ошибка отправки в VK Пиксель:', err);
   }
 
-  // Логирование в консоль для удобной отладки воронки
+  // 3. Логирование в консоль для удобной отладки всех 5 целей
   console.log(`[Analytics] Event "${eventName}"`, {
+    ym_counter: YM_COUNTER_ID,
+    ga4_id: GA4_MEASUREMENT_ID,
     params: payload,
     counters_active: deliveryStatus
   });
@@ -699,6 +691,16 @@ function initLeadForm() {
 
     // Успешная валидация -> переход на #thanks и отправка макро-цели lead_submit (Шаг 3 составной цели)
     window.location.hash = 'thanks';
+
+    try {
+      if (typeof ym === 'function') {
+        ym(114833760, 'hit', window.location.href, {
+          title: 'Спасибо — заявка отправлена'
+        });
+      }
+    } catch (err) {
+      console.warn('[Analytics] Ошибка отправки hit #thanks в Яндекс Метрику:', err);
+    }
 
     trackEvent('lead_submit', {
       format: formatVal,
