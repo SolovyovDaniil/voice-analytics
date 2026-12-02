@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Система анализа разговоров — локальная расшифровка встреч и плеер с таймкодами без интернета</title>
+  <meta name="description" content="Локальная ИИ-система для расшифровки совещаний, собеседований и консультаций по спикерам, создания кратких итогов и навигации по таймкодам. 100% без облаков и без интернета.">
+  <meta name="theme-color" content="#1B365D">
+
+  <!-- YANDEX METRIKA CODE HERE -->
+  <!-- GOOGLE ANALYTICS 4 CODE HERE -->
+  <!-- VK PIXEL CODE HERE -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%231B365D'/%3E%3Cpath d='M9 18h3m3-6v12m4-15v18m4-11v6m4-3h2' stroke='%23F8FAFC' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='28' cy='10' r='4' fill='%23D97706'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+
+  <!-- 1. STICKY HEADER -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Система анализа разговоров — на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="9" fill="#1B365D"/>
+            <path d="M8.5 18H11M14.5 12.5V23.5M18.5 9.5V26.5M22.5 14V22M26.5 16.5V19.5" stroke="#F8FAFC" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="28.5" cy="9.5" r="3.5" fill="#D97706"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Система анализа разговоров</span>
+          <span class="brand-sub">Локальный ИИ-контур · On-Premise &amp; ПК</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a href="#section-demo" class="nav-link">Как работает</a></li>
+          <li><a href="#section-segments" class="nav-link">Кому подходит</a></li>
+          <li><a href="#section-compare" class="nav-link">Сравнение</a></li>
+          <li><a href="#section-pricing" class="nav-link">Тарифы</a></li>
+          <li><a href="#section-faq" class="nav-link">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#section-form" id="btn-header-trial" class="btn btn-amber btn-sm">Попробовать бесплатно</a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Открыть меню">
+          <svg class="icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <ul class="mobile-nav-list">
+          <li><a href="#section-demo" class="mobile-nav-link">Как работает</a></li>
+          <li><a href="#section-segments" class="mobile-nav-link">Кому подходит</a></li>
+          <li><a href="#section-compare" class="mobile-nav-link">Сравнение</a></li>
+          <li><a href="#section-pricing" class="mobile-nav-link">Тарифы</a></li>
+          <li><a href="#section-faq" class="mobile-nav-link">FAQ</a></li>
+        </ul>
+        <a href="#section-form" class="btn btn-amber btn-block mobile-cta-link">Попробовать бесплатно</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 2. HERO SECTION -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title">Разговор закончился&nbsp;— итог уже готов. И&nbsp;никуда не&nbsp;ушёл</h1>
+
+          <p class="hero-subtitle">
+            Локальная расшифровка по спикерам, краткие итоги с задачами и плеер с таймкодами. Работает на вашем компьютере или сервере без интернета.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#section-form" id="btn-hero-trial" class="btn btn-amber btn-lg">
+              <span>Скачать тест на 14 дней</span>
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 3.5V13.5M10 13.5L6 9.5M10 13.5L14 9.5M4 16.5H16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="#section-demo" id="btn-hero-demo" class="btn btn-secondary btn-lg">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <polygon points="7,5 15.5,10 7,15" fill="currentColor"/>
+              </svg>
+              <span>Смотреть интерактивное демо</span>
+            </a>
+          </div>
+
+          <ul class="hero-guarantees" aria-label="Ключевые гарантии безопасности">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 2.5L4 5V9.8C4 13.8 6.55 17.35 10 18.5C13.45 17.35 16 13.8 16 9.8V5L10 2.5Z" stroke="#0F6B78" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M7.5 10.2L9.2 11.9L12.8 8.3" stroke="#0F6B78" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Соответствие 152-ФЗ</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <rect x="3" y="4" width="14" height="9.5" rx="1.8" stroke="#0F6B78" stroke-width="1.7"/>
+                <path d="M1.8 16H18.2" stroke="#0F6B78" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+              <span>Любая ВКС и диктофон</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="10" cy="10" r="7.2" stroke="#0F6B78" stroke-width="1.7"/>
+                <path d="M10 6.2V10.2L12.7 11.8" stroke="#0F6B78" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+              <span>Протокол за 3 минуты</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Hero Right Visual Card: Offline Badge + Chaotic Wave -> 3 Structured Summary Items with Amber Timecodes -->
+        <div class="hero-visual" aria-label="Схема работы: звуковая дорожка локально преобразуется в структурированные итоги с таймкодами">
+          <div class="hero-card">
+            <div class="hero-card-topbar">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="offline-badge">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M2 8.82C4.63 6.53 7.95 5.14 11.6 5.02M16.9 6.08C18.82 6.81 20.56 7.93 22 9.35" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                  <path d="M5.3 12.45C6.89 11.12 8.87 10.27 11.05 10.06M16.12 11.12C17.07 11.58 17.94 12.19 18.7 12.92" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                  <path d="M8.8 16.05C9.72 15.38 10.82 15 12 15C13.18 15 14.28 15.38 15.2 16.05" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                  <circle cx="12" cy="19.2" r="1.2" fill="currentColor"/>
+                  <path d="M3.5 3.5L20.5 20.5" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+                <span>Работает без интернета</span>
+              </div>
+            </div>
+
+            <div class="hero-pipeline">
+              <!-- Left: Chaotic Raw Soundwave -->
+              <div class="pipeline-raw">
+                <div class="pipeline-head">
+                  <span class="pipeline-label">Исходная запись</span>
+                  <span class="pipeline-meta">52 мин · 4 спикера</span>
+                </div>
+
+                <div class="chaotic-wave-box" aria-hidden="true">
+                  <svg class="chaotic-wave-svg" viewBox="0 0 180 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path class="wave-chaos-bg" d="M2 58 Q14 12, 24 66 T46 38 T68 88 T88 20 T110 78 T132 28 T154 72 T178 52" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>
+                    <path class="wave-chaos-teal" d="M2 56 C10 18, 16 94, 25 50 C34 6, 41 98, 52 54 C61 24, 68 89, 79 44 C88 10, 97 102, 108 58 C119 18, 127 88, 138 48 C149 16, 160 86, 178 55" stroke="#0F6B78" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                    <path class="wave-chaos-navy" d="M2 56 C8 78, 18 26, 29 64 C39 95, 48 19, 59 60 C70 92, 81 22, 92 61 C103 88, 114 29, 126 65 C137 90, 150 32, 178 56" stroke="#1B365D" stroke-width="1.8" stroke-linecap="round" opacity="0.72" fill="none"/>
+                  </svg>
+                  <div class="raw-noise-tags">
+                    <span>Перебивания</span>
+                    <span>Тех. термины</span>
+                    <span>Шум переговорной</span>
+                  </div>
+                </div>
+
+                <div class="local-shield-note">
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <rect x="3" y="7" width="10" height="7" rx="1.6" stroke="#0F6B78" stroke-width="1.5"/>
+                    <path d="M5.2 7V5.2C5.2 3.65 6.45 2.4 8 2.4C9.55 2.4 10.8 3.65 10.8 5.2V7" stroke="#0F6B78" stroke-width="1.5"/>
+                  </svg>
+                  <span>0 байт во внешнюю сеть</span>
+                </div>
+              </div>
+
+              <!-- Center Transformation Connector -->
+              <div class="pipeline-connector" aria-hidden="true">
+                <div class="connector-node">
+                  <span>ИИ</span>
+                </div>
+                <svg class="connector-arrow" width="28" height="28" viewBox="0 0 28 28" fill="none">
+                  <path d="M5 14H22M22 14L16.5 8.5M22 14L16.5 19.5" stroke="#0F6B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+
+              <!-- Right: 3 Clean Summary Points with Amber Timecodes -->
+              <div class="pipeline-structured">
+                <div class="pipeline-head">
+                  <span class="pipeline-label">Готовый итог встречи</span>
+                  <span class="pipeline-ready">Готово</span>
+                </div>
+
+                <ul class="hero-summary-list">
+                  <li class="hero-summary-item">
+                    <a href="#section-demo" class="hero-timecode-jump" data-jump-index="0" title="Перейти к этому фрагменту в демо-плеере">
+                      <span class="amber-timecode">00:04:12</span>
+                      <span class="hero-summary-text">Согласован график поставки серверных стоек до 20 числа</span>
+                    </a>
+                  </li>
+                  <li class="hero-summary-item">
+                    <a href="#section-demo" class="hero-timecode-jump" data-jump-index="1" title="Перейти к этому фрагменту в демо-плеере">
+                      <span class="amber-timecode">00:18:45</span>
+                      <span class="hero-summary-text">Утверждён закрытый контур ИБ без внешних облачных API</span>
+                    </a>
+                  </li>
+                  <li class="hero-summary-item">
+                    <a href="#section-demo" class="hero-timecode-jump" data-jump-index="2" title="Перейти к этому фрагменту в демо-плеере">
+                      <span class="amber-timecode">00:42:15</span>
+                      <span class="hero-summary-text">Назначены ответственные за пилот в трёх подразделениях</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="hero-card-footer">
+              <span>Форматы: MP3, WAV, MP4, MKV, OGG · Запись с микрофона и системного звука</span>
+              <span class="local-chip">CPU / GPU Local</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE PLAYER DEMO -->
+    <section class="section section-demo" id="section-demo">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Проверьте любой тезис за один клик по таймкоду</h2>
+          <p class="section-lead">
+            Нажмите на любой пункт итогов слева — ползунок плеера перейдёт к точному моменту записи и подсветит дословную реплику спикера.
+          </p>
+        </div>
+
+        <div class="demo-shell" role="region" aria-label="Интерактивный макет программы">
+          <div class="demo-window-bar">
+            <div class="demo-window-left">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="demo-file-title">Совещание_по_запуску_контура_02-12.wav</span>
+            </div>
+            <div class="demo-window-badges">
+              <span class="demo-badge-local">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M5.5 8.2L7.2 9.9L10.6 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Обработано локально · 00:52:00
+              </span>
+            </div>
+          </div>
+
+          <div class="demo-workspace">
+            <!-- Left Panel: 3 Clickable Summary Items -->
+            <div class="demo-summary-pane">
+              <div class="pane-header">
+                <h3 class="pane-title">Краткие итоги совещания</h3>
+                <span class="pane-hint">Нажмите на пункт</span>
+              </div>
+
+              <div class="demo-summary-list" role="listbox" aria-label="Пункты итогов совещания с таймкодами">
+                <button
+                  type="button"
+                  class="demo-timestamp-btn is-active"
+                  role="option"
+                  aria-selected="true"
+                  data-index="0"
+                  data-timecode="00:04:12"
+                  data-seconds="252"
+                >
+                  <div class="demo-btn-top">
+                    <span class="amber-timecode">00:04:12</span>
+                    <span class="demo-tag">Сроки и бюджет</span>
+                  </div>
+                  <strong class="demo-point-title">Утвердить поставку двух локальных узлов до 20 декабря</strong>
+                  <span class="demo-point-meta">Спикер: Алексей Громов (Технический директор) · Задача в работу</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="demo-timestamp-btn"
+                  role="option"
+                  aria-selected="false"
+                  data-index="1"
+                  data-timecode="00:18:45"
+                  data-seconds="1125"
+                >
+                  <div class="demo-btn-top">
+                    <span class="amber-timecode">00:18:45</span>
+                    <span class="demo-tag">Безопасность · 152-ФЗ</span>
+                  </div>
+                  <strong class="demo-point-title">Исключить внешние облачные боты при записи встреч с клиентами</strong>
+                  <span class="demo-point-meta">Спикер: Марина Ковалёва (Руководитель ИБ) · Принято решение</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="demo-timestamp-btn"
+                  role="option"
+                  aria-selected="false"
+                  data-index="2"
+                  data-timecode="00:42:15"
+                  data-seconds="2535"
+                >
+                  <div class="demo-btn-top">
+                    <span class="amber-timecode">00:42:15</span>
+                    <span class="demo-tag">Пилотное внедрение</span>
+                  </div>
+                  <strong class="demo-point-title">Запустить пилот на 18 сотрудников в HR, юротделе и производстве</strong>
+                  <span class="demo-point-meta">Спикер: Игорь Сафонов (Руководитель проекта) · Срок: понедельник</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Panel: Interactive Audio Player & Highlighted Speaker Transcript -->
+            <div class="demo-player-pane">
+              <div class="player-card">
+                <div class="player-controls-row">
+                  <button type="button" class="player-play-btn" id="demo-play-toggle" aria-label="Воспроизвести или поставить на паузу фрагмент">
+                    <svg class="icon-play" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <polygon points="6.5,4.5 16,10 6.5,15.5" fill="currentColor"/>
+                    </svg>
+                    <svg class="icon-pause" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <rect x="5.5" y="4.5" width="3.2" height="11" rx="1" fill="currentColor"/>
+                      <rect x="11.3" y="4.5" width="3.2" height="11" rx="1" fill="currentColor"/>
+                    </svg>
+                  </button>
+
+                  <div class="player-time-readout">
+                    <span id="demo-current-time" class="time-current">00:04:12</span>
+                    <span class="time-sep">/</span>
+                    <span class="time-total">00:52:00</span>
+                  </div>
+
+                  <div class="player-active-speaker" id="demo-speaker-pill">
+                    <span class="speaker-dot" aria-hidden="true"></span>
+                    <span id="demo-speaker-name">Алексей Громов · Технический директор</span>
+                  </div>
+
+                  <button type="button" class="player-speed-btn" id="demo-speed-btn" aria-label="Скорость воспроизведения">1.0×</button>
+                </div>
+
+                <!-- Interactive Progress Track with Chapter Pins -->
+                <div class="player-timeline-wrap">
+                  <div
+                    class="player-timeline"
+                    id="demo-timeline"
+                    role="slider"
+                    tabindex="0"
+                    aria-label="Позиция воспроизведения совещания"
+                    aria-valuemin="0"
+                    aria-valuemax="3120"
+                    aria-valuenow="252"
+                    aria-valuetext="00:04:12"
+                  >
+                    <div class="timeline-waveform" aria-hidden="true">
+                      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    <div class="timeline-progress" id="demo-progress-fill" style="width: 8.08%;"></div>
+                    <div class="timeline-thumb" id="demo-progress-thumb" style="left: 8.08%;"></div>
+
+                    <!-- Markers corresponding to 00:04:12 (8.08%), 00:18:45 (36.06%), 00:42:15 (81.25%) -->
+                    <span class="timeline-marker is-active" style="left: 8.08%;" data-marker-index="0" title="00:04:12"></span>
+                    <span class="timeline-marker" style="left: 36.06%;" data-marker-index="1" title="00:18:45"></span>
+                    <span class="timeline-marker" style="left: 81.25%;" data-marker-index="2" title="00:42:15"></span>
+                  </div>
+
+                  <div class="timeline-captions">
+                    <span>00:00:00</span>
+                    <span>Нажмите на таймкод слева или на шкалу</span>
+                    <span>00:52:00</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Transcript Quotes Stream -->
+              <div class="transcript-stream" aria-live="polite">
+                <article class="transcript-entry is-highlighted" data-entry-index="0">
+                  <div class="transcript-meta">
+                    <span class="speaker-avatar">АГ</span>
+                    <div>
+                      <strong class="speaker-title">Алексей Громов</strong>
+                      <span class="speaker-role">Технический директор</span>
+                    </div>
+                    <span class="transcript-time">00:04:12</span>
+                  </div>
+                  <p class="transcript-quote">
+                    «Коллеги, фиксируем в протоколе: <mark class="quote-highlight">поставку двух вычислительных узлов для закрытого сегмента закрываем строго до 20 декабря</mark>, смету я сегодня согласовал с финансовым блоком».
+                  </p>
+                </article>
+
+                <article class="transcript-entry" data-entry-index="1">
+                  <div class="transcript-meta">
+                    <span class="speaker-avatar speaker-avatar-teal">МК</span>
+                    <div>
+                      <strong class="speaker-title">Марина Ковалёва</strong>
+                      <span class="speaker-role">Руководитель службы ИБ</span>
+                    </div>
+                    <span class="transcript-time">00:18:45</span>
+                  </div>
+                  <p class="transcript-quote">
+                    «По регламенту 152-ФЗ и NDA с заказчиками <mark class="quote-highlight">любые облачные боты, которые подключаются к звонку и уводят аудиозапись за периметр, полностью запрещены</mark>. Обработка должна идти только на нашем сервере».
+                  </p>
+                </article>
+
+                <article class="transcript-entry" data-entry-index="2">
+                  <div class="transcript-meta">
+                    <span class="speaker-avatar speaker-avatar-navy">ИС</span>
+                    <div>
+                      <strong class="speaker-title">Игорь Сафонов</strong>
+                      <span class="speaker-role">Руководитель проекта</span>
+                    </div>
+                    <span class="transcript-time">00:42:15</span>
+                  </div>
+                  <p class="transcript-quote">
+                    «Тогда с понедельника <mark class="quote-highlight">выдаём доступ первой группе из 18 сотрудников: рекрутинг, договорной отдел и инженерный штаб</mark>. Через месяц сверяем экономию часов по отчёту».
+                  </p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SEGMENTS SWITCHER (B2B / B2C TABS) -->
+    <section class="section section-alt" id="section-segments">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Кому подходит локальная расшифровка разговоров</h2>
+          <p class="section-lead">
+            Единое ядро распознавания в двух форматах поставки: серверный контур для организаций (B2B) и автономное приложение на ноутбук специалиста (B2C).
+          </p>
+        </div>
+
+        <div class="segments-tabs" role="tablist" aria-label="Сегменты применения">
+          <button
+            type="button"
+            class="segment-tab is-active"
+            role="tab"
+            id="tab-industry"
+            aria-selected="true"
+            aria-controls="panel-industry"
+            data-segment="industry"
+          >
+            <span class="segment-contour-badge contour-b2b">B2B</span>
+            <span>Промышленность и совещания</span>
+          </button>
+
+          <button
+            type="button"
+            class="segment-tab"
+            role="tab"
+            id="tab-hr"
+            aria-selected="false"
+            aria-controls="panel-hr"
+            tabindex="-1"
+            data-segment="hr"
+          >
+            <span class="segment-contour-badge contour-b2b">B2B</span>
+            <span>HR и собеседования</span>
+          </button>
+
+          <button
+            type="button"
+            class="segment-tab"
+            role="tab"
+            id="tab-psych"
+            aria-selected="false"
+            aria-controls="panel-psych"
+            tabindex="-1"
+            data-segment="psych"
+          >
+            <span class="segment-contour-badge contour-b2c">B2C</span>
+            <span>Психологи (ПК)</span>
+          </button>
+
+          <button
+            type="button"
+            class="segment-tab"
+            role="tab"
+            id="tab-clinic"
+            aria-selected="false"
+            aria-controls="panel-clinic"
+            tabindex="-1"
+            data-segment="clinic"
+          >
+            <span class="segment-contour-badge contour-hybrid">B2B / B2C</span>
+            <span>Клиники и врачи</span>
+          </button>
+        </div>
+
+        <!-- Tab Panels -->
+        <div class="segment-panels">
+          <!-- Panel 1: Industry -->
+          <div class="segment-panel is-active" role="tabpanel" id="panel-industry" aria-labelledby="tab-industry">
+            <div class="segment-grid">
+              <div class="segment-cards-col">
+                <div class="segment-step-card">
+                  <div class="segment-step-head">
+                    <span class="step-badge step-pain">Боль</span>
+                    <h3>Протоколы планёрок готовятся по полдня, а облака заблокированы ИБ</h3>
+                  </div>
+                  <p>
+                    Производственные штабы, КБ и проектные комитеты длятся по 1,5–2 часа. Секретарь или РП тратит вечер на переслушивание диктофона, а загружать обсуждение контрактов и чертежей во внешние сервисы запрещено службой безопасности.
+                  </p>
+                </div>
+
+                <div class="segment-step-card">
+                  <div class="segment-step-head">
+                    <span class="step-badge step-solution">Как решает система</span>
+                    <h3>Развёртывание на внутреннем сервере предприятия без выхода в сеть</h3>
+                  </div>
+                  <p>
+                    Запись из переговорной или корпоративной ВКС автоматически разделяется по участникам, учитывает отраслевой словарь и собирает поручения с фамилиями и таймкодами спорных моментов.
+                  </p>
+                </div>
+
+                <div class="segment-step-card segment-benefit-card">
+                  <div class="segment-step-head">
+                    <span class="step-badge step-benefit">Выгода</span>
+                    <h3>Готовый протокол через 3–5 минут после встречи и 0 рисков утечки</h3>
+                  </div>
+                  <p>
+                    Руководители экономят до 6 часов в неделю на контроле поручений, а любой спор о том, «кто и что обещал», решается одним кликом по таймкоду.
+                  </p>
+                </div>
+              </div>
+
+              <aside class="segment-preview" aria-label="Пример документа для промышленности">
+                <div class="preview-header">
+                  <span>Шаблон: Производственное совещание</span>
+                  <span class="preview-contour">On-Premise сервер</span>
+                </div>
+                <div class="preview-body">
+                  <div class="preview-row">
+                    <span class="amber-timecode">00:11:08</span>
+                    <div>
+                      <strong>Корректировка спецификации узла №4</strong>
+                      <p>Отдел главного технолога — обновить ведомость до четверга, 14:00.</p>
+                    </div>
+                  </div>
+                  <div class="preview-row">
+                    <span class="amber-timecode">00:29:40</span>
+                    <div>
+                      <strong>Согласование графика приёмки с заказчиком</strong>
+                      <p>Юридический отдел — проверить закрытый доп. протокол без передачи в облако.</p>
+                    </div>
+                  </div>
+                  <div class="preview-metrics">
+                    <div>
+                      <strong>100%</strong>
+                      <span>данных внутри периметра</span>
+                    </div>
+                    <div>
+                      <strong>×5 быстрее</strong>
+                      <span>подготовка протокола</span>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+
+          <!-- Panel 2: HR -->
+          <div class="segment-panel" role="tabpanel" id="panel-hr" aria-labelledby="tab-hr" hidden>
+            <div class="segment-grid">
+              <div class="segment-cards-col">
+                <div class="segment-step-card">
+                  <div class="segment-step-head">
+                    <span class="step-badge step-pain">Боль</span>
+                    <h3>Поток из 15+ интервью в неделю, потеря деталей и персональные данные</h3>
+                  </div>
+                  <p>
+                    Рекрутер либо отвлекается на конспект во время разговора с кандидатом, либо пишет резюме по памяти в конце дня. При этом в записи звучат ФИО, зарплатные ожидания и прошлые проекты — прямые ПДн по 152-ФЗ.
+                  </p>
+                </div>
+
+                <div class="segment-step-card">
+                  <div class="segment-step-head">
+                    <span class="step-badge step-solution">Как решает система</span>
+                    <h3>Структурированное резюме кандидата из любой ВКС без бота-гостя</h3>
+                  </div>
+                  <p>
+                    Программа не требует приглашать пугающего «ИИ-бота» в звонок. Запись из Телемоста, Teams, Толка или Zoom обрабатывается локально в карточку компетенций с прямыми цитатами и таймкодами ответов.
+                  </p>
+                </div>
+
+                <div class="segment-step-card segment-benefit-card">
+                  <div class="segment-step-head">
+                    <span class="step-badge step-benefit">Выгода</span>
+                    <h3>На 40% быстрее передача финальных кандидатов нанимающему менеджеру</h3>
+                  </div>
+                  <p>
+                    Руководитель не слушает часовую запись целиком, а за 2 минуты открывает 3 ключевых таймкода с ответами про опыт и кейсы.
+                  </p>
+                </div>
+              </div>
+
+              <aside class="segment-preview" aria-label="Пример карточки собеседования">
+                <div class="preview-header">
+                  <span>Шаблон: Техническое интервью</span>
+                  <span class="preview-contour">Локально · 152-ФЗ</span>
+                </div>
+                <div class="preview-body">
+                  <div class="preview-row">
+                    <span class="amber-timecode">00:09:15</span>
+                    <div>
+                      <strong>Опыт миграции высоконагруженной БД</strong>
+                      <p>Кандидат подробно описал шардирование PostgreSQL без простоя.</p>
+                    </div>
+                  </div>
+                  <div class="preview-row">
+                    <span class="amber-timecode">00:34:50</span>
+                    <div>
+                      <strong>Условия выхода и ожидания по окладу</strong>
+                      <p>Готовность выйти через 2 недели, гибридный график.</p>
+                    </div>
+                  </div>
+                  <div class="preview-metrics">
+                    <div>
+                      <strong>25 мин</strong>
+                      <span>экономии с каждого интервью</span>
+                    </div>
+                    <div>
+                      <strong>Без ботов</strong>
+                      <span>в комнате созвона</span>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+
+          <!-- Panel 3: Psychologists (PC / B2C) -->
+          <div class="segment-panel" role="tabpanel" id="panel-psych" aria-labelledby="tab-psych" hidden>
+            <div class="segment-grid">
+              <div class="segment-cards-col">
+                <div class="segment-step-card">
+                  <div class="segment-step-head">
+                    <span class="step-badge step-pain">Боль</span>
+                    <h3>Вечерние часы уходят на заметки к сессиям, а облака нарушают этику</h3>
+                  </div>
+                  <p>
+                    После 4–5 глубоких консультаций подряд тяжело восстанавливать точные формулировки клиента и динамику гипотез. Отправлять аудиозапись терапии на чужие серверы недопустимо по профессиональной этике.
+                  </p>
+                </div>
+
+                <div class="segment-step-card">
+                  <div class="segment-step-head">
+                    <span class="step-badge step-solution">Как решает система</span>
+                    <h3>Автономная программа на вашем ноутбуке с выключенным интернетом</h3>
+                  </div>
+                  <p>
+                    Вы загружаете аудио с диктофона или онлайн-встречи прямо на своём ПК или Mac. Система выделяет ключевые темы, эмоционально значимые фразы, домашние задания и ставит таймкоды для подготовки к супервизии.
+                  </p>
+                </div>
+
+                <div class="segment-step-card segment-benefit-card">
+                  <div class="segment-step-head">
+                    <span class="step-badge step-benefit">Выгода</span>
+                    <h3>До 15–20 свободных часов в месяц при абсолютной тайне клиента</h3>
+                  </div>
+                  <p>
+                    Во время сессии всё внимание остаётся в контакте с человеком, а не в блокноте. Все файлы хранятся исключительно в зашифрованной папке вашего компьютера.
+                  </p>
+                </div>
+              </div>
+
+              <aside class="segment-preview" aria-label="Пример конспекта консультации">
+                <div class="preview-header">
+                  <span>Шаблон: Конспект сессии (ПК)</span>
+                  <span class="preview-contour">Офлайн на ноутбуке</span>
+                </div>
+                <div class="preview-body">
+                  <div class="preview-row">
+                    <span class="amber-timecode">00:14:22</span>
+                    <div>
+                      <strong>Ключевой запрос и повторяющийся паттерн</strong>
+                      <p>Отмечена связь тревоги с ситуацией делегирования на новой должности.</p>
+                    </div>
+                  </div>
+                  <div class="preview-row">
+                    <span class="amber-timecode">00:46:10</span>
+                    <div>
+                      <strong>Практика до следующей встречи</strong>
+                      <p>Дневник автоматических мыслей и фиксация трёх эпизодов выбора.</p>
+                    </div>
+                  </div>
+                  <div class="preview-metrics">
+                    <div>
+                      <strong>990 ₽/мес</strong>
+                      <span>доступный B2C-тариф</span>
+                    </div>
+                    <div>
+                      <strong>0 облаков</strong>
+                      <span>полная приватность</span>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+
+          <!-- Panel 4: Clinics and Doctors -->
+          <div class="segment-panel" role="tabpanel" id="panel-clinic" aria-labelledby="tab-clinic" hidden>
+            <div class="segment-grid">
+              <div class="segment-cards-col">
+                <div class="segment-step-card">
+                  <div class="segment-step-head">
+                    <span class="step-badge step-pain">Боль</span>
+                    <h3>Врач смотрит в монитор вместо пациента, а врачебная тайна строго охраняется</h3>
+                  </div>
+                  <p>
+                    На первичном приёме, телемедицинской консультации или врачебном консилиуме половина времени уходит на ручной ввод анамнеза и жалоб. Внешние облачные ИИ-сервисы несовместимы с режимом врачебной тайны (323-ФЗ и 152-ФЗ).
+                  </p>
+                </div>
+
+                <div class="segment-step-card">
+                  <div class="segment-step-head">
+                    <span class="step-badge step-solution">Как решает система</span>
+                    <h3>Локальная фиксация жалоб, анамнеза и рекомендаций внутри клиники</h3>
+                  </div>
+                  <p>
+                    Аудиозапись приёма или консилиума расшифровывается на сервере медучреждения или рабочем месте врача, структурируется в блоки «Жалобы / Анамнез / Рекомендации» с возможностью мгновенно переслушать спорный фрагмент.
+                  </p>
+                </div>
+
+                <div class="segment-step-card segment-benefit-card">
+                  <div class="segment-step-head">
+                    <span class="step-badge step-benefit">Выгода</span>
+                    <h3>Сокращение бумажной рутины в 2,5 раза и защита клиники в спорных случаях</h3>
+                  </div>
+                  <p>
+                    Врач уделяет больше внимания пациенту, а главный врач и служба качества всегда могут сверить назначения с точной записью по таймкоду.
+                  </p>
+                </div>
+              </div>
+
+              <aside class="segment-preview" aria-label="Пример сводки консилиума">
+                <div class="preview-header">
+                  <span>Шаблон: Первичный приём / Консилиум</span>
+                  <span class="preview-contour">Закрытая сеть клиники</span>
+                </div>
+                <div class="preview-body">
+                  <div class="preview-row">
+                    <span class="amber-timecode">00:05:30</span>
+                    <div>
+                      <strong>Анамнез и динамика симптомов</strong>
+                      <p>Зафиксированы длительность проявлений и ранее принимаемые препараты.</p>
+                    </div>
+                  </div>
+                  <div class="preview-row">
+                    <span class="amber-timecode">00:21:18</span>
+                    <div>
+                      <strong>Согласованный план дообследования</strong>
+                      <p>Контрольный визит через 10 дней с результатами лабораторной панели.</p>
+                    </div>
+                  </div>
+                  <div class="preview-metrics">
+                    <div>
+                      <strong>323-ФЗ / 152-ФЗ</strong>
+                      <span>контур врачебной тайны</span>
+                    </div>
+                    <div>
+                      <strong>До 12 мин</strong>
+                      <span>экономии на приёме</span>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TIME SAVINGS CALCULATOR -->
+    <section class="section" id="section-calc">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Посчитайте, сколько рабочих часов вернётся вам за месяц</h2>
+          <p class="section-lead">
+            В среднем ручная подготовка итогов, поиск цитат и переслушивание записи занимают около 35% от длительности разговора. С локальным ИИ проверка занимает 3–4 минуты.
+          </p>
+        </div>
+
+        <div class="calc-card">
+          <div class="calc-controls">
+            <div class="calc-field">
+              <div class="calc-label-row">
+                <label for="calc-calls">Сколько созвонов / сессий в неделю</label>
+                <output for="calc-calls" id="calc-calls-out" class="calc-value-pill">10 встреч</output>
+              </div>
+              <input
+                type="range"
+                id="calc-calls"
+                class="calc-range"
+                min="2"
+                max="30"
+                step="1"
+                value="10"
+              >
+              <div class="calc-scale">
+                <span>2</span>
+                <span>16</span>
+                <span>30 в неделю</span>
+              </div>
+            </div>
+
+            <div class="calc-field">
+              <div class="calc-label-row">
+                <label for="calc-duration">Средняя длительность (мин)</label>
+                <output for="calc-duration" id="calc-duration-out" class="calc-value-pill">60 мин</output>
+              </div>
+              <input
+                type="range"
+                id="calc-duration"
+                class="calc-range"
+                min="15"
+                max="120"
+                step="5"
+                value="60"
+              >
+              <div class="calc-scale">
+                <span>15 мин</span>
+                <span>50 мин</span>
+                <span>85 мин</span>
+                <span>120 мин</span>
+              </div>
+            </div>
+
+            <div class="calc-action-row">
+              <button type="button" id="btn-calc-run" class="btn btn-teal">
+                Рассчитать выгоду
+              </button>
+              <span class="calc-formula-note">Расчёт обновляется мгновенно для 1 специалиста (4,3 недели в мес.)</span>
+            </div>
+          </div>
+
+          <div class="calc-results" aria-live="polite">
+            <div class="calc-main-metric">
+              <span class="calc-result-label">Экономия времени в месяц</span>
+              <div class="calc-hours-wrap">
+                <span id="calc-hours-saved" class="calc-hours-number">12,9</span>
+                <span class="calc-hours-unit">часов / мес.</span>
+              </div>
+              <p id="calc-days-equivalent" class="calc-equivalent">
+                Это <strong>1,6 полных рабочих дня</strong> ежемесячно без ручной расшифровки и переслушивания.
+              </p>
+            </div>
+
+            <div class="calc-breakdown">
+              <div class="calc-stat-box">
+                <span class="calc-stat-title">Вручную на конспекты</span>
+                <strong id="calc-manual-hours">15,1 ч/мес</strong>
+              </div>
+              <div class="calc-stat-box calc-stat-highlight">
+                <span class="calc-stat-title">С нашей системой</span>
+                <strong id="calc-ai-hours">2,2 ч/мес</strong>
+              </div>
+            </div>
+
+            <a href="#section-form" class="btn btn-amber btn-block calc-cta-link">
+              Проверить на своих записях бесплатно
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. COMPARISON TABLE -->
+    <section class="section section-alt" id="section-compare">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Честное сравнение подходов к расшифровке встреч</h2>
+          <p class="section-lead">
+            Почему компании с требованиями ИБ и частные специалисты выбирают автономное ПО вместо облачных ботов и привязки к одной платформе ВКС.
+          </p>
+        </div>
+
+        <div class="compare-table-wrap" role="region" aria-label="Сравнительная таблица решений" tabindex="0">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th scope="col" class="col-criteria">Критерий оценки</th>
+                <th scope="col" class="col-ours">
+                  <span class="ours-badge">Локальный ИИ</span>
+                  <strong>Наша система</strong>
+                </th>
+                <th scope="col">Встроенный ИИ в ВКС<br><span class="th-sub">Контур.Толк / МТС Линк</span></th>
+                <th scope="col">Облачные сервисы<br><span class="th-sub">MyMeet и аналоги</span></th>
+                <th scope="col">Ручные заметки<br><span class="th-sub">Конспект + диктофон</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Работа без интернета</th>
+                <td class="col-ours">
+                  <span class="cell-status status-yes">
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="#0F6B78"/><path d="M6.5 10.2L8.8 12.5L13.6 7.7" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Да, 100% офлайн на ПК или сервере
+                  </span>
+                </td>
+                <td>
+                  <span class="cell-status status-no">Только при наличии сети / серверной лицензии ВКС</span>
+                </td>
+                <td>
+                  <span class="cell-status status-no">Нет, требует загрузки в облако</span>
+                </td>
+                <td>
+                  <span class="cell-status status-partial">Да, но без поиска и расшифровки</span>
+                </td>
+              </tr>
+
+              <tr>
+                <th scope="row">Не нужно менять ВКС</th>
+                <td class="col-ours">
+                  <span class="cell-status status-yes">
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="#0F6B78"/><path d="M6.5 10.2L8.8 12.5L13.6 7.7" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Любая ВКС, мессенджер и диктофон
+                  </span>
+                </td>
+                <td>
+                  <span class="cell-status status-no">Работает только внутри своей ВКС</span>
+                </td>
+                <td>
+                  <span class="cell-status status-partial">Часто требует подключения бота в звонок</span>
+                </td>
+                <td>
+                  <span class="cell-status status-yes">Не зависит от платформы</span>
+                </td>
+              </tr>
+
+              <tr>
+                <th scope="row">Соответствие 152-ФЗ</th>
+                <td class="col-ours">
+                  <span class="cell-status status-yes">
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="#0F6B78"/><path d="M6.5 10.2L8.8 12.5L13.6 7.7" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Данные не покидают ваш контур
+                  </span>
+                </td>
+                <td>
+                  <span class="cell-status status-partial">Зависит от тарифа (облако провайдера или On-Prem)</span>
+                </td>
+                <td>
+                  <span class="cell-status status-no">Передача записей третьей стороне в облако</span>
+                </td>
+                <td>
+                  <span class="cell-status status-yes">Локально, но высокий риск потери файлов</span>
+                </td>
+              </tr>
+
+              <tr>
+                <th scope="row">Плеер по таймкодам</th>
+                <td class="col-ours">
+                  <span class="cell-status status-yes">
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="#0F6B78"/><path d="M6.5 10.2L8.8 12.5L13.6 7.7" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Клик по итогу → переход к фразе спикера
+                  </span>
+                </td>
+                <td>
+                  <span class="cell-status status-partial">Базовая привязка только к онлайн-записи ВКС</span>
+                </td>
+                <td>
+                  <span class="cell-status status-yes">Есть в веб-кабинете при наличии интернета</span>
+                </td>
+                <td>
+                  <span class="cell-status status-no">Нет, ручная перемотка аудио</span>
+                </td>
+              </tr>
+
+              <tr>
+                <th scope="row">Цена</th>
+                <td class="col-ours">
+                  <strong class="price-highlight">990 ₽/мес (ПК) · от 6 000 ₽/год за польз. (B2B)</strong>
+                </td>
+                <td>
+                  <span>Доплата за ИИ-модуль поверх корпоративных лицензий ВКС</span>
+                </td>
+                <td>
+                  <span>Поминутные лимиты и ежемесячная подписка за каждого участника</span>
+                </td>
+                <td>
+                  <span>0 ₽ по счёту, но 12–20 часов дорогого рабочего времени в месяц</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PRICING SECTION -->
+    <section class="section" id="section-pricing">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Прозрачные тарифы под масштаб задач</h2>
+          <p class="section-lead">
+            Без поминутной тарификации и скрытых лимитов на объём аудиозаписей — вы используете собственные ресурсы ноутбука или сервера.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Card 1: B2C -->
+          <article class="pricing-card">
+            <div class="pricing-card-head">
+              <div class="pricing-audience">
+                <span class="segment-contour-badge contour-b2c">B2C · Десктоп</span>
+                <span class="pricing-trial-pill">14 дней бесплатно без карты</span>
+              </div>
+              <h3 class="pricing-title">Для частного специалиста (ПК)</h3>
+              <p class="pricing-desc">
+                Психологам, консультантам, врачам частной практики, юристам и исследователям для работы на личном ноутбуке.
+              </p>
+            </div>
+
+            <div class="pricing-price-block">
+              <div class="price-main">
+                <span class="price-amount">990 ₽</span>
+                <span class="price-period">/ мес.</span>
+              </div>
+              <span class="price-subnote">Без привязки банковской карты на старте · Без лимита минут</span>
+            </div>
+
+            <ul class="pricing-features">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5L8.2 13.7L15 6.9" stroke="#0F6B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Установка на Windows 10/11, macOS и Linux — работает без интернета</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5L8.2 13.7L15 6.9" stroke="#0F6B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Разделение по спикерам, краткие итоги и список договорённостей</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5L8.2 13.7L15 6.9" stroke="#0F6B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Интерактивный плеер с быстрым переходом по янтарным таймкодам</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5L8.2 13.7L15 6.9" stroke="#0F6B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Импорт записей из Телемоста, Telegram, Teams, Zoom и диктофона</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5L8.2 13.7L15 6.9" stroke="#0F6B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Экспорт итогов в DOCX, Markdown и PDF в один клик</span>
+              </li>
+            </ul>
+
+            <button type="button" id="btn-plan-b2c" class="btn btn-secondary btn-lg btn-block" data-plan="b2c" data-format-value="pc_14_days">
+              Выбрать ПК-версию
+            </button>
+          </article>
+
+          <!-- Card 2: B2B -->
+          <article class="pricing-card pricing-card-featured">
+            <div class="pricing-card-head">
+              <div class="pricing-audience">
+                <span class="segment-contour-badge contour-b2b-light">B2B · On-Premise</span>
+                <span class="pricing-trial-pill pricing-trial-amber">Пилот 1 мес. до 20 человек — 0 ₽</span>
+              </div>
+              <h3 class="pricing-title">Серверная версия (организации)</h3>
+              <p class="pricing-desc">
+                Для промышленных предприятий, банков, ИТ-компаний, HR-департаментов и медицинских центров с закрытым контуром ИБ.
+              </p>
+            </div>
+
+            <div class="pricing-price-block">
+              <div class="price-main">
+                <span class="price-prefix">от</span>
+                <span class="price-amount">6 000 ₽</span>
+                <span class="price-period">/ польз. в год</span>
+              </div>
+              <span class="price-subnote">+ внедрение под инфраструктуру · Бесплатный пилот на 1 месяц до 20 человек</span>
+            </div>
+
+            <ul class="pricing-features">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5L8.2 13.7L15 6.9" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Развёртывание в контуре заказчика (Docker, Linux, Astra Linux, РЕД ОС)</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5L8.2 13.7L15 6.9" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Полное соблюдение 152-ФЗ, коммерческой и врачебной тайны</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5L8.2 13.7L15 6.9" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Интеграция с Active Directory / SSO, корпоративными ВКС и хранилищами</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5L8.2 13.7L15 6.9" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Корпоративные глоссарии терминов, ролевой доступ и журнал аудита ИБ</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5L8.2 13.7L15 6.9" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Сопровождение выделенного инженера на всём протяжении пилота</span>
+              </li>
+            </ul>
+
+            <button type="button" id="btn-plan-b2b" class="btn btn-amber btn-lg btn-block" data-plan="b2b" data-format-value="company_pilot_1m">
+              Запросить пилот
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FAQ ACCORDION (5 QUESTIONS) -->
+    <section class="section section-alt" id="section-faq">
+      <div class="container faq-container">
+        <div class="section-header">
+          <h2 class="section-title">Частые вопросы о работе системы</h2>
+          <p class="section-lead">
+            Отвечаем на главные технические и юридические вопросы об автономной работе, оборудовании и качестве распознавания.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3 class="faq-heading">
+              <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-ans-1" id="faq-btn-1">
+                <span>Правда ли программа работает совсем без Wi-Fi и мобильного интернета?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-ans-1" role="region" aria-labelledby="faq-btn-1">
+              <p>
+                Да. Все нейросетевые модели (распознавание русской речи, разделение голосов по спикерам и генерация кратких итогов) устанавливаются локально один раз вместе с дистрибутивом. После установки вы можете физически отключить сетевой кабель и Wi-Fi — расшифровка, суммаризация и плеер с таймкодами продолжат работать в штатном режиме.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-heading">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-2" id="faq-btn-2">
+                <span>Как обеспечивается соответствие 152-ФЗ о персональных данных и требованиям ИБ?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-ans-2" role="region" aria-labelledby="faq-btn-2" hidden>
+              <p>
+                В отличие от облачных сервисов, аудиофайлы, текстовые стенограммы и протоколы никогда не передаются третьим лицам и не покидают ваш ноутбук или внутренний сервер организации. В программе отсутствуют скрытые внешние API-вызовы и телеметрия текста, что позволяет легально обрабатывать собеседования, закрытые совещания и медицинские консультации внутри собственного контура ИСПДн.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-heading">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-3" id="faq-btn-3">
+                <span>Какие требования предъявляются к ноутбуку специалиста или серверу компании?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-ans-3" role="region" aria-labelledby="faq-btn-3" hidden>
+              <p>
+                Для ПК-версии достаточно современного рабочего ноутбука на Windows 10/11 (процессор Intel Core i5 / AMD Ryzen 5 и выше, от 16 ГБ ОЗУ, 12 ГБ на SSD) или Mac на чипах Apple Silicon (M1/M2/M3/M4). Наличие дискретной видеокарты NVIDIA ускоряет обработку в 4–6 раз, но не является обязательным. Серверная версия разворачивается на Linux-сервере с GPU или многоядерным CPU под расчётное число одновременных встреч.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-heading">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-4" id="faq-btn-4">
+                <span>Подойдут ли записи из Яндекс Телемоста, MS Teams, Telegram и обычного диктофона?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-ans-4" role="region" aria-labelledby="faq-btn-4" hidden>
+              <p>
+                Да, система всеядна к источникам и поддерживает форматы MP3, WAV, M4A, OGG, FLAC, MP4, MKV и WebM. Вы можете перетащить готовую запись из Яндекс Телемоста, Контур.Толка, МТС Линка, MS Teams, Zoom, голосовые сообщения из Telegram или файл с диктофона смартфона, а также включить прямую локальную запись микрофона и системного звука прямо в приложении.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-heading">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-5" id="faq-btn-5">
+                <span>Насколько точно распознаётся живая русская речь, акценты и отраслевые термины?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-ans-5" role="region" aria-labelledby="faq-btn-5" hidden>
+              <p>
+                Акустическая модель адаптирована под живую русскую деловую речь: корректно расставляет пунктуацию, отделяет голоса участников даже при быстрых диалогах и устойчива к умеренному шуму переговорной. Дополнительно вы можете добавить собственный пользовательский словарь аббревиатур, названий продуктов, фамилий и узкопрофессиональных терминов.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. LEAD / TRIAL FORM SECTION -->
+    <section class="section section-form" id="section-form">
+      <div class="container">
+        <div class="form-shell">
+          <div class="form-info">
+            <h2 class="form-section-title">Протестируйте систему на своих рабочих записях</h2>
+            <p class="form-section-lead">
+              Оставьте контакты — мы мгновенно откроем ссылку на автономный установщик для ПК на 14 дней или согласуем развёртывание бесплатного корпоративного пилота.
+            </p>
+
+            <ul class="form-steps-list">
+              <li>
+                <span class="step-index">1</span>
+                <div>
+                  <strong>Для ПК-версии (14 дней бесплатно)</strong>
+                  <p>Скачиваете дистрибутив, устанавливаете за 5 минут и проверяете расшифровку даже в авиарежиме без привязки карты.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-index">2</span>
+                <div>
+                  <strong>Для серверного пилота (1 месяц до 20 человек)</strong>
+                  <p>Инженер помогает развернуть контур в вашей локальной сети, проходит чек-лист ИБ и настраивает шаблоны итогов.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="form-card-wrap">
+            <!-- Active Form View -->
+            <form class="lead-form" id="lead-form" novalidate>
+              <div class="selected-plan-banner" id="selected-plan-banner" hidden>
+                <span id="selected-plan-text">Выбран формат: Тест на ПК 14 дней</span>
+              </div>
+
+              <div class="form-group">
+                <label for="input-name" class="form-label">Имя</label>
+                <input
+                  type="text"
+                  id="input-name"
+                  name="name"
+                  class="form-input"
+                  placeholder="Например, Алексей Смирнов"
+                  autocomplete="name"
+                  required
+                >
+                <span class="field-error" id="error-name" role="alert" hidden>Пожалуйста, укажите ваше имя (минимум 2 символа).</span>
+              </div>
+
+              <div class="form-group">
+                <label for="input-email" class="form-label">Рабочий или личный Email</label>
+                <input
+                  type="email"
+                  id="input-email"
+                  name="email"
+                  class="form-input"
+                  placeholder="name@company.ru"
+                  autocomplete="email"
+                  required
+                >
+                <span class="field-error" id="error-email" role="alert" hidden>Введите корректный адрес электронной почты.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="select-format" class="form-label">Формат тестирования</label>
+                <div class="select-wrapper">
+                  <select id="select-format" name="format" class="form-select" required>
+                    <option value="pc_14_days">Тест на ПК 14 дней</option>
+                    <option value="company_pilot_1m">Пилот для компании на 1 месяц</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group form-checkbox-group">
+                <label class="checkbox-label" for="input-consent">
+                  <input type="checkbox" id="input-consent" name="consent" class="checkbox-input" required>
+                  <span class="checkbox-custom" aria-hidden="true"></span>
+                  <span class="checkbox-text">
+                    Соглашаюсь на обработку персональных данных в соответствии с
+                    <button type="button" class="inline-link-btn" data-open-privacy>Политикой конфиденциальности (152-ФЗ)</button>
+                  </span>
+                </label>
+                <span class="field-error" id="error-consent" role="alert" hidden>Необходимо подтвердить согласие на обработку персональных данных.</span>
+              </div>
+
+              <button type="submit" id="btn-form-submit" class="btn btn-amber btn-lg btn-block">
+                Получить доступ
+              </button>
+
+              <p class="form-footnote">
+                Без спама и автосписаний. Ваши контактные данные используются исключительно для выдачи тестовой лицензии.
+              </p>
+            </form>
+
+            <!-- Thank You View (#thanks state for composite goal tracking) -->
+            <div class="thanks-view" id="thanks-view" hidden aria-live="polite">
+              <div class="thanks-icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                  <circle cx="16" cy="16" r="15" fill="#E6F3F5" stroke="#0F6B78" stroke-width="2"/>
+                  <path d="M10.5 16.5L14.2 20.2L21.8 12.6" stroke="#0F6B78" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="thanks-hash-badge">Заявка принята · #thanks</span>
+              <h3 class="thanks-title">Спасибо! Доступ подготовлен</h3>
+              <p class="thanks-message" id="thanks-summary">
+                Мы отправили инструкции и материалы для запуска на указанную почту. Проверьте папку «Входящие» в течение 2–3 минут.
+              </p>
+              <div class="thanks-details" id="thanks-details">
+                <div><span>Получатель:</span> <strong id="thanks-email">—</strong></div>
+                <div><span>Выбранный формат:</span> <strong id="thanks-format">—</strong></div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-thanks-reset">
+                Отправить ещё одну заявку
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <div class="footer-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+              <rect width="36" height="36" rx="9" fill="#0F6B78"/>
+              <path d="M8.5 18H11M14.5 12.5V23.5M18.5 9.5V26.5M22.5 14V22M26.5 16.5V19.5" stroke="#F8FAFC" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="28.5" cy="9.5" r="3.5" fill="#D97706"/>
+            </svg>
+          </span>
+          <strong>Система анализа разговоров</strong>
+        </div>
+        <p class="footer-desc">
+          Локальное программное обеспечение на базе ИИ для расшифровки встреч, собеседований и консультаций с интерактивным плеером по таймкодам без передачи данных в облако.
+        </p>
+        <p class="footer-edu-note">
+          Учебный проект: демонстрационный лендинг российского ИТ-продукта для настройки веб-аналитики, микро- и макро-конверсий (Яндекс Метрика, Google Analytics 4, VK Пиксель). Представленные тарифы и контакты носят учебно-ознакомительный характер.
+        </p>
+      </div>
+
+      <div class="footer-nav-col">
+        <h3 class="footer-col-title">Разделы</h3>
+        <ul class="footer-links">
+          <li><a href="#section-demo">Интерактивное демо</a></li>
+          <li><a href="#section-segments">Кому подходит</a></li>
+          <li><a href="#section-calc">Калькулятор выгоды</a></li>
+          <li><a href="#section-compare">Сравнение решений</a></li>
+          <li><a href="#section-pricing">Тарифы</a></li>
+          <li><a href="#section-faq">Частые вопросы</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contacts-col">
+        <h3 class="footer-col-title">Контакты и документы</h3>
+        <ul class="footer-contacts">
+          <li>
+            <span>Электронная почта:</span>
+            <a href="mailto:request@speech-local.example">request@speech-local.example</a>
+          </li>
+          <li>
+            <span>Отдел внедрения B2B:</span>
+            <a href="mailto:pilot@speech-local.example">pilot@speech-local.example</a>
+          </li>
+          <li>
+            <span>Режим поддержки:</span>
+            <span>Пн–Пт, 09:00–19:00 (МСК) · г. Москва, Пресненский район</span>
+          </li>
+        </ul>
+        <button type="button" class="footer-privacy-btn" data-open-privacy>
+          Политика конфиденциальности и обработки ПДн
+        </button>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2026 «Система анализа разговоров». Все права защищены.</span>
+      <span>100% On-Premise &amp; Offline Ready</span>
+    </div>
+  </footer>
+
+  <!-- PRIVACY POLICY MODAL -->
+  <dialog class="privacy-modal" id="privacy-modal" aria-labelledby="privacy-modal-title">
+    <div class="modal-inner">
+      <div class="modal-header">
+        <h2 id="privacy-modal-title" class="modal-title">Политика конфиденциальности и обработки персональных данных</h2>
+        <button type="button" class="modal-close-btn" id="btn-close-privacy" aria-label="Закрыть окно">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p>
+          Настоящая Политика определяет порядок обработки и защиты персональных данных пользователей сайта проекта «Система анализа разговоров» в соответствии с требованиями Федерального закона РФ № 152-ФЗ «О персональных данных».
+        </p>
+
+        <h3>1. Какие данные собираются на сайте</h3>
+        <p>
+          При заполнении формы запроса тестового доступа или корпоративного пилота пользователь добровольно указывает: имя, адрес электронной почты и выбранный формат тестирования. Технические средства веб-аналитики (Яндекс Метрика, Google Analytics 4, VK Пиксель — при их подключении) могут фиксировать обезличенные события взаимодействия с интерфейсом.
+        </p>
+
+        <h3>2. Цели обработки данных</h3>
+        <ul>
+          <li>Предоставление дистрибутива тестовой ПК-версии на 14 дней или организация пилотного внедрения для компании;</li>
+          <li>Обратная связь по техническим вопросам установки и системным требованиям;</li>
+          <li>Оценка удобства интерфейса и конверсионных сценариев в рамках учебного аналитического проекта.</li>
+        </ul>
+
+        <h3>3. Принцип локальной работы самого продукта</h3>
+        <p>
+          Программный комплекс «Система анализа разговоров» осуществляет расшифровку аудиозаписей, разделение по спикерам и формирование кратких итогов локально на устройстве пользователя или сервере организации без отправки аудиофайлов и текстов во внешние облачные сервисы.
+        </p>
+
+        <h3>4. Хранение и отзыв согласия</h3>
+        <p>
+          Персональные данные не передаются третьим лицам в маркетинговых целях. Пользователь вправе в любой момент запросить уточнение или удаление своих контактных данных, направив обращение на адрес <a href="mailto:request@speech-local.example">request@speech-local.example</a>.
+        </p>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-teal btn-sm" id="btn-accept-privacy">Понятно, закрыть</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
